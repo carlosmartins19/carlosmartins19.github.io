@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI is changing how we build interfaces. Clear requirements, sound architecture and careful validation matter more when code is faster to produce." />
+    <meta property="og:title" content="Frontend engineering in the age of AI — Carlos Martins" />
+    <meta property="og:description" content="AI is changing how we build interfaces. Clear requirements, sound architecture and careful validation matter more when code is faster to produce." />
+    <title>Frontend engineering in the age of AI — Carlos Martins</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=blog-v2" />
+    <script src="/script.js?v=db738e8" defer></script>
+  <link rel="canonical" href="https://carlosmartins19.github.io/blog/frontend-in-the-age-of-ai/" /></head><body class="blog-page"><header class="site-header blog-header">
+  <a class="brand" href="/" aria-label="Carlos Martins, home">CM<span>.</span></a>
+  <nav aria-label="Main navigation"><a href="/">Portfolio</a><a href="/blog/" aria-current="page">Blog</a></nav>
+</header><main id="top"><article class="reading-wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>Article</span></nav><header class="post-heading"><p class="section-kicker">Frontend &amp; AI</p><h1>Frontend engineering in the age of AI</h1><p class="post-meta"><time datetime="2026-12-13">13 December 2026</time> · 4 min read · Carlos Martins</p></header><div class="post-content"><p>Frontend development has always involved learning new tools. We have moved through libraries, frameworks, component systems and different ways to render a page. AI changes another part of the process: how much of the implementation we write ourselves.</p>
+<p>An assistant can propose a component, explain unfamiliar code or help investigate a failing test. An agent can edit several files and run checks. That creates room to try ideas sooner, but it also raises a question: how do we judge the result when producing code takes less effort?</p>
+<p>I think the answer starts with the responsibilities we already have as frontend engineers.</p>
+<h2>The work starts before the prompt</h2>
+<p>Consider a request to build a searchable customer table. Generating the JSX is only part of the task. We still need to decide what happens when there are no results, whether filtering happens on the server, and how selection behaves across pages.</p>
+<p>Without those decisions, an assistant has to fill in the gaps. The result can look complete while implementing the wrong behaviour.</p>
+<p>A useful request describes the user&#39;s goal, the existing components to reuse, the data contract and the states the interface must support. Giving the assistant access to the relevant code helps it follow the project&#39;s conventions.</p>
+<p>This emphasis on context also appears in <a href="https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/">Stack Overflow&#39;s 2026 Developer Survey</a>, which identifies project requirements, code and documentation as trusted sources for AI-assisted work.</p>
+<h2>A convincing interface still needs engineering</h2>
+<p>A screenshot tells us little about how a product behaves.</p>
+<p>The customer table might look right with ten rows and fail with ten thousand. A filter might leave the user on a page that no longer exists. A custom dropdown might work with a mouse but be impossible to use with a keyboard.</p>
+<p>These problems need explicit checks. Types help us describe valid data. Component tests check specific interactions. Browser tests exercise the journey across the application. Keyboard testing and accessibility checks help us assess whether people can actually use it.</p>
+<p>AI can help write and run those checks, but a passing test only supports the behaviour it exercises. We still have to ask whether we checked the right things.</p>
+<h2>Architecture becomes a daily decision</h2>
+<p>When adding code becomes easier, it becomes easier to add unnecessary code too.</p>
+<p>For the same table, an assistant might introduce a state library, create a second set of form controls or duplicate an API client. Each choice can seem reasonable in isolation and still make the application harder to maintain.</p>
+<p>Before accepting a change, I would ask where the data belongs, which component owns the interaction and what existing code can solve the problem. A smaller implementation that fits the project is easier to review and change later.</p>
+<p>The developer reviewing the change needs to understand its behaviour well enough to explain it without asking the assistant.</p>
+<h2>Learning needs deliberate practice</h2>
+<p>There is value in asking AI to explain an unfamiliar component or compare two approaches. There is also value in working through a problem before reading a proposed solution.</p>
+<p>For someone learning frontend, I would keep practising semantic HTML, CSS layout, JavaScript and browser behaviour. Those foundations help you recognise an incorrect answer and ask a better follow-up question.</p>
+<p>One useful exercise is to ask the assistant why it made a decision, then check the explanation against the code and documentation. Another is to make a small change yourself and predict which tests should fail.</p>
+<h2>When writing code becomes easier</h2>
+<p>AI is changing how much code developers write and how they review it. Agents can propose an implementation, inspect the diff and run tests before a developer opens the result.</p>
+<p>That makes the quality of our requirements and checks more important. An implementation and its tests can agree with each other while both misunderstanding what the user needs.</p>
+<p>For frontend work, I still want to see the interface in a browser. Can someone complete the task? Does it work with a keyboard? What happens when the request fails?</p>
+<p>I expect to spend less time checking syntax and more time checking those decisions. I remain responsible for what reaches the user.</p>
+</div><a class="button primary post-back" href="/blog/"><span aria-hidden="true">←</span> All articles</a></article></main><footer class="wrap">
+      <p>© <span id="year"></span> Carlos Martins</p>
+      <p>Purpose · adventure · open-mindedness · positivity</p>
+      <a href="#top">Back to top ↑</a>
+    </footer></body></html>

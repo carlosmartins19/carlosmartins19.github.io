@@ -43,7 +43,22 @@ function page(title, description, path, content) {
     .replace(/<meta property="og:title"[^>]+>/, `<meta property="og:title" content="${escape(title)} — Carlos Martins" />`)
     .replace(/<meta property="og:description"[^>]+>/, `<meta property="og:description" content="${escape(description)}" />`)
     .replace('href="styles.css', 'href="/styles.css').replace('src="script.js', 'src="/script.js')
-    .replace('</head>', `<link rel="canonical" href="https://carlosmartins19.github.io${path}" /></head>`);
+    .replace(/\s*<\/head>/, `
+    <link rel="canonical" href="https://carlosmartins19.github.io${path}" />
+    <meta property="og:url" content="https://carlosmartins19.github.io${path}" />
+    <meta property="og:type" content="${path === '/blog/' ? 'website' : 'article'}" />
+    <meta property="og:site_name" content="Carlos Martins" />
+    <meta property="og:image" content="https://carlosmartins19.github.io/assets/blog-social.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Carlos Martins' blog: Software engineering in the age of AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escape(title)} — Carlos Martins" />
+    <meta name="twitter:description" content="${escape(description)}" />
+    <meta name="twitter:image" content="https://carlosmartins19.github.io/assets/blog-social.png" />
+    <meta name="twitter:image:alt" content="Carlos Martins' blog: Software engineering in the age of AI" />
+    </head>`);
   return `<!doctype html>\n<html lang="en">${pageHead}<body class="blog-page">${header}<main id="top">${content}</main>${footer}</body></html>\n`;
 }
 await mkdir('blog', { recursive: true });

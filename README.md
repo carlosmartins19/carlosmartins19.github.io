@@ -67,3 +67,9 @@ mkdir -p artifacts
 ```
 
 Use a new trace filename for each run. The trace parent must exist. Screenshots of the compact article list are in `artifacts/blog-improved-320.png`, `artifacts/blog-improved-768.png` and `artifacts/blog-improved-1440.png` after `npm test`.
+
+## Update the social sharing image
+
+Edit `scripts/generate-social-image.mjs`, then run `npm run build:social-image` with Playwright Chromium installed. The generator needs internet access to load the site's Google Fonts. Commit `assets/blog-social.png` with the change. The normal blog build reuses this image without requiring a browser or downloading fonts.
+
+Run `npm run build` to update the Open Graph and Twitter metadata on the blog and article pages. After publishing, use [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh LinkedIn's cached preview, then paste the URL into a new post draft.
